@@ -1,0 +1,28 @@
+<%- include('layout', { body: `
+<h2>Produtos</h2>
+<a href="/produtos/novo" class="btn btn-primary mb-3">Novo</a>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Descrição</th>
+      <th>Quantidade</th>
+      <th>Valor</th>
+      <th>Data</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    ${produtos.map(p => `
+      <tr>
+        <td>${p.id}</td>
+        <td>${p.descricao}</td>
+        <td>${p.quantidade}</td>
+        <td>R$ ${p.valor}</td>
+        <td>${p.data}</td>
+        <td><a href="/produtos/deletar/${p.id}" class="text-danger">Deletar</a></td>
+      </tr>
+    `).join('')}
+  </tbody>
+</table>
+`}) %>
